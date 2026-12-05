@@ -5,7 +5,7 @@ import 'diagnosis_repository_interface.dart';
 import 'ml_service_interface.dart';
 import 'sample_diagnosis_repository.dart';
 import 'sample_ml_service.dart';
-
+import 'tflite_ml_service.dart';
 /// ===========================================================================
 /// INTEGRATION ENTRY POINTS FOR DEV 3 (ML) AND DEV 4 (DATABASE)
 /// ===========================================================================
@@ -22,13 +22,12 @@ import 'sample_ml_service.dart';
 /// Currently backed by [SampleMLService] (DEMO DATA).
 final Provider<MLServiceInterface> mlServiceProvider =
     Provider<MLServiceInterface>((Ref ref) {
-  final SampleMLService service = SampleMLService();
+  final TfliteMLService service = TfliteMLService();
   ref.onDispose(() {
     service.dispose();
   });
   return service;
 });
-
 /// Provides the active diagnosis persistence repository.
 ///
 /// Currently backed by [SampleDiagnosisRepository] (in-memory DEMO DATA).
